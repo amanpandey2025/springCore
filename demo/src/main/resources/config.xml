@@ -1,0 +1,69 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<beans xmlns="http://www.springframework.org/schema/beans"
+       xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+       xsi:schemaLocation="http://www.springframework.org/schema/beans
+           http://www.springframework.org/schema/beans/spring-beans.xsd">
+<!--ye hum ne ek class ko bean bana deya-->
+
+    <bean id="student" class="com.example.demo.first">
+        <property name="StudentID" value="23232" />
+        <property name="StudentName" value="Aman Pandey" />
+        <property name="StudentAddress" value="Dwarka Sector 21" />
+    </bean>
+    <bean id="emp" class="com.example.collections.Employee">
+        <property name="name" value="sanjay pandey" />
+        <!-- Injecting List -->
+        <property name="phone">
+            <list>
+                <value>9999999999</value>
+                <value>8888888888</value>
+                <value>7777777777</value>
+            </list>
+        </property>
+
+        <!-- Injection set -->
+        <property name="addresses">
+            <set>
+                <value>Galand</value>
+                <value>Dwarika sector 21</value>
+                <value> ballia </value>
+            </set>
+
+        </property>
+        
+        <!-- Injection Map-->
+        <property name="courses">
+            <map>
+                <entry key="Java" value="july2025"/>
+                <entry key="spring core" value="august2025"/>
+                <entry key="springBoot FrameWork" value="september2025"/>
+            </map>
+    </property>
+
+
+    </bean>
+<!--    this is a and b injection reference type-->
+    <bean name="secondperson" class="com.example.refrenceType.b">
+        <property name="y" value="99"/>
+    </bean>
+    <bean class="com.example.refrenceType.a" name="firstperson">
+        <property name="x" value="87"/>
+        <property name="ob">
+            <ref bean="secondperson"/>
+        </property>
+    </bean>
+    <bean class="com.example.callingConstructor.person" name="ekAadmi">
+        <constructor-arg value="234"/>
+        <constructor-arg value="Aman Pandey"/>
+    </bean>
+    <bean class="com.example.autowiringUsingXml.test2" name="test2">
+        <property name="course" value="B.Tech"/>
+        <property name="year" value="4" />
+    </bean>
+    <bean class="com.example.autowiringUsingXml.test1" name="phela" autowire="byName">
+
+
+    </bean>
+
+</beans>
+
